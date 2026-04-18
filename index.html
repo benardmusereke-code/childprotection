@@ -353,6 +353,37 @@
             width: 100%;
         }
 
+        /* Reporting Method Card */
+        .report-method-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.95) 100%);
+            border: 2px solid rgba(0,183,255,0.2);
+            transition: all 0.3s ease;
+        }
+        .report-method-card:hover {
+            border-color: rgba(0,183,255,0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Decision Tree */
+        .decision-box {
+            background: white;
+            border: 2px solid #00B7FF;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .decision-box:hover {
+            background: #00B7FF;
+            color: white;
+            transform: scale(1.05);
+        }
+        .decision-box.active {
+            background: #00B7FF;
+            color: white;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero-calligraphy {
@@ -386,10 +417,11 @@
                 <div class="hidden lg:flex items-center space-x-1">
                     <a href="#home" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Home</a>
                     <a href="#about" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">About</a>
+                    <a href="#importance" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Why Report</a>
+                    <a href="#how-to-report" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">How to Report</a>
                     <a href="#context" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Context</a>
                     <a href="#risks" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Risks</a>
                     <a href="#strategy" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Strategy</a>
-                    <a href="#focus" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Programs</a>
                     <a href="#contact" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Contact</a>
                 </div>
                 <button onclick="document.getElementById('report-modal').classList.remove('hidden')" 
@@ -406,10 +438,10 @@
             <div class="px-4 py-4 space-y-1">
                 <a href="#home" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Home</a>
                 <a href="#about" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">About</a>
+                <a href="#importance" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Why Report</a>
+                <a href="#how-to-report" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">How to Report</a>
                 <a href="#context" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Context</a>
-                <a href="#risks" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Risks</a>
                 <a href="#strategy" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Strategy</a>
-                <a href="#focus" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Programs</a>
             </div>
         </div>
     </nav>
@@ -440,15 +472,14 @@
             </p>
             
             <div class="flex flex-col sm:flex-row gap-4 justify-center reveal stagger-2">
-                <a href="#about" class="glass-button text-white px-8 py-4 rounded-full text-lg font-semibold flex items-center justify-center gap-2">
-                    <span>Learn About Protection</span>
+                <a href="#how-to-report" class="glass-button text-white px-8 py-4 rounded-full text-lg font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-flag"></i>
+                    <span>Report Abuse Now</span>
+                </a>
+                <a href="#about" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all flex items-center justify-center gap-2">
+                    <span>Learn More</span>
                     <i class="fas fa-arrow-down"></i>
                 </a>
-                <button onclick="document.getElementById('report-modal').classList.remove('hidden')" 
-                        class="bg-gradient-to-r from-accent to-red-500 hover:from-red-500 hover:to-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 flex items-center justify-center gap-2 pulse-glow shadow-2xl">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span>Report Child Abuse</span>
-                </button>
             </div>
 
             <!-- Quick Stats -->
@@ -474,12 +505,532 @@
 
         <!-- Scroll Indicator -->
         <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
-            <a href="#about" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
-                <span class="text-sm mb-2">Scroll to Learn More</span>
+            <a href="#importance" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
+                <span class="text-sm mb-2">Learn Why Reporting Matters</span>
                 <div class="w-8 h-12 rounded-full border-2 border-white/50 flex items-start justify-center p-1">
                     <div class="w-1.5 h-3 bg-white rounded-full animate-bounce"></div>
                 </div>
             </a>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Importance of Reporting -->
+    <section id="importance" class="py-24 bg-gradient-to-b from-primary/5 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-exclamation-circle mr-2"></i>Talking Guide
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Importance of Reporting</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Understanding why reporting child abuse is critical for protection, healing, and prevention
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- Why Report -->
+                <div class="glass-card p-8 rounded-3xl reveal-left">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-red-500 flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-question-circle text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 serif-heading">Why Report?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-red-50 rounded-xl border-l-4 border-accent">
+                            <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-hands-helping text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Access to Professional Resources</h4>
+                                <p class="text-sm text-gray-600">Compassion has resources (professionals, legal aid, etc.) available to support victims that may not otherwise have access.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-green-50 rounded-xl border-l-4 border-success">
+                            <div class="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-shield-alt text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Save a Child from Abuse</h4>
+                                <p class="text-sm text-gray-600">Reporting can save a child from abuse by an abuser and prevent further harm.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How Reporting Helps -->
+                <div class="glass-card p-8 rounded-3xl reveal-right">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-heart text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 serif-heading">How Does Reporting Help?</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-blue-50 rounded-xl">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 text-white text-sm font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Recognition & Validation</h4>
+                                <p class="text-sm text-gray-600">Reporting is a way to recognize that something wrong has happened. This is very important in a victim's recovery.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-purple-50 rounded-xl">
+                            <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 text-white text-sm font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Access to Resources</h4>
+                                <p class="text-sm text-gray-600">It makes resources available to victims and their families that they otherwise would not have.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-orange-50 rounded-xl">
+                            <div class="w-8 h-8 rounded-full bg-warning flex items-center justify-center flex-shrink-0 text-white text-sm font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold mb-1">Prevention & Safety</h4>
+                                <p class="text-sm text-gray-600">It can help prevent future abuse or harm and create safety for children.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Message -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal text-center">
+                <i class="fas fa-quote-left text-5xl text-primary/20 mb-6"></i>
+                <h3 class="text-2xl md:text-3xl font-bold mb-4 serif-heading text-gray-800">
+                    "Every report matters. Your voice can be the difference between continued suffering and healing for a child."
+                </h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Reporting is not just about documenting abuse—it's about taking action to protect, heal, and restore.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: How to Report (Comprehensive) -->
+    <section id="how-to-report" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-phone-volume mr-2"></i>Take Action
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">How to Report</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Multiple safe, confidential ways to report child abuse or concerns. Choose the method that works best for you.
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Reporting Methods Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Method 1: Resolver Website -->
+                <div class="report-method-card p-6 rounded-2xl reveal hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-laptop text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Resolver Website</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-primary mt-1"></i>
+                            <p class="text-sm text-gray-600">On the site, users will fill out a form to complete their report.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-user-secret text-primary mt-1"></i>
+                            <p class="text-sm text-gray-600">Users can complete the form anonymously, if desired.</p>
+                        </div>
+                        <a href="https://abusehotline.ci.org/hotline.html?country=KE&lang=en-US" target="_blank" 
+                           class="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:underline mt-2">
+                            Access Website <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Method 2: Email -->
+                <div class="report-method-card p-6 rounded-2xl reveal stagger-1 hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary to-indigo-600 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-envelope text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Email</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-secondary mt-1"></i>
+                            <p class="text-sm text-gray-600">The email address used to receive reports varies by National Office.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-secondary mt-1"></i>
+                            <p class="text-sm text-gray-600">Once an email is received, a report is created on Resolver.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-secondary mt-1"></i>
+                            <p class="text-sm text-gray-600">Reporters will receive confirmation of the report's submission.</p>
+                        </div>
+                        <p class="text-sm font-semibold text-gray-800 mt-3">Email: info@ke0274pefa.org</p>
+                    </div>
+                </div>
+
+                <!-- Method 3: Hotline -->
+                <div class="report-method-card p-6 rounded-2xl reveal stagger-2 hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent to-red-600 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-phone-volume text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Hotline</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accent mt-1"></i>
+                            <p class="text-sm text-gray-600">Users can access the hotline using a home or cell phone.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-accent mt-1"></i>
+                            <p class="text-sm text-gray-600">Callers will be directed to trained staff who will document case-related information and upload the case to the system.</p>
+                        </div>
+                        <div class="bg-red-50 p-3 rounded-lg mt-3">
+                            <p class="text-xs text-gray-600 mb-1">Available 24/7</p>
+                            <p class="text-lg font-bold text-accent">+254 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Method 4: QR Code -->
+                <div class="report-method-card p-6 rounded-2xl reveal hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-success to-green-600 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-qrcode text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">QR Code</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <p class="text-sm text-gray-600">Users can scan the QR codes on posters using a smartphone camera.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <p class="text-sm text-gray-600">The code will lead users to Resolver where they can submit cases.</p>
+                        </div>
+                        <div class="flex items-center justify-center p-4 bg-gray-100 rounded-lg mt-3">
+                            <i class="fas fa-qrcode text-6xl text-gray-400"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 text-center mt-2">Scan QR codes on our posters</p>
+                    </div>
+                </div>
+
+                <!-- Method 5: Child Protection Officer -->
+                <div class="report-method-card p-6 rounded-2xl reveal stagger-1 hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-warning to-orange-500 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-user-shield text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Child Protection Officer</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-warning mt-1"></i>
+                            <p class="text-sm text-gray-600">Individuals may choose to report cases to their CPO or FCP staff in person, by email, over the phone, etc.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-warning mt-1"></i>
+                            <p class="text-sm text-gray-600">Methods will vary by location.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-warning mt-1"></i>
+                            <p class="text-sm text-gray-600">Officers are responsible for uploading cases to Resolver.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Method 6: FCP Staff -->
+                <div class="report-method-card p-6 rounded-2xl reveal stagger-2 hover-lift">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mb-5 shadow-lg">
+                        <i class="fas fa-church text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">FCP Staff</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-purple-500 mt-1"></i>
+                            <p class="text-sm text-gray-600">Report directly to Frontline Church Partnership staff members.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-purple-500 mt-1"></i>
+                            <p class="text-sm text-gray-600">Staff member will follow up with the victim and/or their caregiver to provide support.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-purple-500 mt-1"></i>
+                            <p class="text-sm text-gray-600">Staff member will tailor intervention to the needs of the victim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Decision Guide -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal">
+                <h3 class="text-2xl md:text-3xl font-bold text-center mb-8 serif-heading">Which Method is Best for Me?</h3>
+                <p class="text-center text-gray-600 mb-8">Answer these questions to find the reporting method that works best for your situation.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="decision-box" onclick="showRecommendation('smartphone')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-mobile-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Do you own a smartphone?</h4>
+                                <p class="text-sm text-gray-600">Most methods will work well for you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="decision-box" onclick="showRecommendation('type')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-keyboard text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Would you prefer to type the report?</h4>
+                                <p class="text-sm text-gray-600">Use the website or email option.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="decision-box" onclick="showRecommendation('verbal')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-microphone text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Would you prefer to verbally report a case?</h4>
+                                <p class="text-sm text-gray-600">Use the hotline or CPO/FCP staff option.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="decision-box" onclick="showRecommendation('anonymous')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-secret text-success text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Are you interested in reporting anonymously?</h4>
+                                <p class="text-sm text-gray-600">Use the website, QR code or hotline option.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendation Display -->
+                <div id="recommendation" class="hidden mt-8 p-6 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl border-2 border-primary">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2">
+                        <i class="fas fa-lightbulb text-warning"></i>
+                        Recommended Method:
+                    </h4>
+                    <p id="recommendation-text" class="text-gray-700"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Technical Information -->
+    <section id="technical-info" class="py-24 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-shield-alt mr-2"></i>Your Security
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Technical Information</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Your safety, privacy, and confidentiality are our top priorities
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <!-- Methods Make No Difference -->
+                <div class="glass-card p-8 rounded-3xl reveal-left">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-clock text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 serif-heading">Response Time</h3>
+                    <p class="text-gray-600 mb-4">
+                        <strong class="text-primary">The method you choose makes no difference in how quickly a case is addressed.</strong>
+                    </p>
+                    <p class="text-gray-600">
+                        All reports are treated with equal urgency and importance. Whether you report via website, email, hotline, or in person, your case will be handled promptly and professionally.
+                    </p>
+                </div>
+
+                <!-- Security & Privacy -->
+                <div class="glass-card p-8 rounded-3xl reveal-right">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-success to-green-600 flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fas fa-lock text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 serif-heading">Security & Privacy</h3>
+                    <p class="text-gray-600 mb-4">
+                        <strong class="text-success">You can be assured of your security and privacy when reporting.</strong>
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span class="text-sm text-gray-600">The Resolver system protects the contact information of anonymous users.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-success mt-1"></i>
+                            <span class="text-sm text-gray-600">All Resolver case reports are internal, meaning they are not released outside of Compassion.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Confidentiality Assurance -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal">
+                <div class="flex items-start gap-6 mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-warning to-orange-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <i class="fas fa-user-secret text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 serif-heading">Confidentiality Guarantee</h3>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Staff are required to keep all case-related documents and communications confidential, even from other staff</strong> (unless otherwise arranged by you and staff).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Anti-Retaliation Policy -->
+                <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-2xl border-l-4 border-accent">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2 text-accent">Zero Tolerance for Retaliation</h4>
+                            <p class="text-gray-700">
+                                <strong>Compassion stands against all forms of retaliation toward reporters and victims.</strong> We are committed to protecting those who come forward with concerns.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Post-Reporting Protocol -->
+    <section id="post-reporting" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-clipboard-check mr-2"></i>What Happens Next
+                </span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Post-Reporting Protocol</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Understanding the process after you submit a report
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Flow Chart -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl mb-12 reveal">
+                <h3 class="text-2xl font-bold text-center mb-10 serif-heading">The Reporting Process</h3>
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-file-alt text-primary text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">1. Submit Report</h4>
+                        <p class="text-xs text-gray-600">Via any method</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-warning/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-envelope-open-text text-warning text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">2. Confirmation</h4>
+                        <p class="text-xs text-gray-600">Receive acknowledgment</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-search text-secondary text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">3. Investigation</h4>
+                        <p class="text-xs text-gray-600">Case review</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-hands-helping text-success text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">4. Intervention</h4>
+                        <p class="text-xs text-gray-600">Support provided</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-check-circle text-accent text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">5. Case Closed</h4>
+                        <p class="text-xs text-gray-600">Summary provided</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What to Expect -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-check-double text-3xl text-primary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Confirmation</h4>
+                    <p class="text-sm text-gray-600 mb-3">You will receive confirmation that the case has been submitted to Compassion.</p>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        If you report anonymously, you will receive email communications via Resolver.
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl reveal stagger-1">
+                    <div class="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-comments text-3xl text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Follow-Up</h4>
+                    <p class="text-sm text-gray-600 mb-3">You may be contacted by Compassion or FCP staff if additional information is needed.</p>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        CPO reports allegation to Compassion and other FCP leadership if necessary.
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl reveal stagger-2">
+                    <div class="w-14 h-14 rounded-2xl bg-success/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-clipboard-list text-3xl text-success"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Case Summary</h4>
+                    <p class="text-sm text-gray-600 mb-3">You will receive a summary of the case when it is closed.</p>
+                    <div class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Staff member tailors intervention to the needs of the victim.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal">
+                <div class="flex items-start gap-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-warning to-orange-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                        <i class="fas fa-exclamation-triangle text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 serif-heading">Important Information About Investigations</h3>
+                        <p class="text-gray-600 mb-4">
+                            In some cases, Compassion will need to investigate more before determining an appropriate intervention. Certain cases may require Compassion to contact outside organizations and institutions.
+                        </p>
+                        <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-warning">
+                            <h4 class="font-bold mb-2 text-warning">When External Contact May Be Necessary:</h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-gavel text-warning mt-1"></i>
+                                    <span>Cases that must be reported to the authorities</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-balance-scale text-warning mt-1"></i>
+                                    <span>Cases brought to court</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-hospital text-warning mt-1"></i>
+                                    <span>Cases requiring an intervention Compassion cannot provide</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-gray-600 mt-4">
+                            <strong>This may cause hesitancy, but Compassion is willing to offer support throughout the process to those involved.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -791,529 +1342,11 @@
                     </ul>
                 </div>
             </div>
-
-            <!-- Flow Diagram -->
-            <div class="glass-card p-8 rounded-3xl reveal">
-                <h3 class="text-2xl font-bold text-center mb-10 serif-heading">Child Protection System Flow</h3>
-                <div class="flex flex-wrap justify-center items-center gap-4">
-                    <div class="flow-step w-48">
-                        <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-shield-alt text-primary text-xl"></i>
-                        </div>
-                        <h4 class="font-bold mb-1">Prevention</h4>
-                        <p class="text-xs text-gray-600">Education & awareness</p>
-                    </div>
-                    <div class="flow-step w-48">
-                        <div class="w-12 h-12 rounded-full bg-warning/20 flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-exclamation-triangle text-warning text-xl"></i>
-                        </div>
-                        <h4 class="font-bold mb-1">Reporting</h4>
-                        <p class="text-xs text-gray-600">Safe disclosure</p>
-                    </div>
-                    <div class="flow-step w-48">
-                        <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-hand-holding-heart text-accent text-xl"></i>
-                        </div>
-                        <h4 class="font-bold mb-1">Response</h4>
-                        <p class="text-xs text-gray-600">Immediate action</p>
-                    </div>
-                    <div class="flow-step w-48">
-                        <div class="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-heart text-success text-xl"></i>
-                        </div>
-                        <h4 class="font-bold mb-1">Recovery</h4>
-                        <p class="text-xs text-gray-600">Healing & support</p>
-                    </div>
-                    <div class="flow-step w-48">
-                        <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-3">
-                            <i class="fas fa-home text-secondary text-xl"></i>
-                        </div>
-                        <h4 class="font-bold mb-1">Reintegration</h4>
-                        <p class="text-xs text-gray-600">Return to community</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Focus Areas Section - All 9 Areas -->
-    <section id="focus" class="py-24 bg-gradient-to-b from-white to-blue-50/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Program Details</span>
-                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Nine Key Focus Areas</h2>
-                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
-                    Comprehensive strategic approach to child protection and holistic development
-                </p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Focus Area 1 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal">
-                    <button onclick="toggleFocusArea('focus1', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">01</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Safe Visits and Interactions</h3>
-                                <p class="text-sm text-gray-600">Protection expectations for visitor interactions with children</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus1"></i>
-                    </button>
-                    <div id="focus1" class="focus-content px-6 pb-6">
-                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">What This Means</h4>
-                                <p class="text-sm text-gray-600 mb-3">When supporters or visitors meet children, strict rules ensure children are not exposed to risk.</p>
-                                <h4 class="font-bold mb-2 text-primary">Why It Matters</h4>
-                                <p class="text-sm text-gray-600">Sometimes visitors may unintentionally behave in ways that could endanger children.</p>
-                            </div>
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">What We Do</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Visitors trained before meeting children</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Clear rules explained (no one-on-one private interaction)</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Reporting systems provided</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 2 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
-                    <button onclick="toggleFocusArea('focus2', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">02</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Child Education & Awareness</h3>
-                                <p class="text-sm text-gray-600">Empowering children with knowledge to protect themselves</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus2"></i>
-                    </button>
-                    <div id="focus2" class="focus-content px-6 pb-6">
-                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">What Children Learn</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Their rights as children</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to recognize unsafe situations</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to report abuse safely</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Digital platform safety</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">Life Skills Taught</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Decision making</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Problem solving</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Communication skills</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Emotional resilience</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 3 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
-                    <button onclick="toggleFocusArea('focus3', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">03</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Caregiver Training</h3>
-                                <p class="text-sm text-gray-600">Equipping parents and guardians with positive parenting skills</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus3"></i>
-                    </button>
-                    <div id="focus3" class="focus-content px-6 pb-6">
-                        <div class="pt-4 border-t border-gray-100">
-                            <h4 class="font-bold mb-3 text-primary">What Caregivers Learn</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Positive parenting skills</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Understanding child development stages</li>
-                                </ul>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to discipline without violence</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to identify signs of abuse</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Where to seek help when needed</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 4 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal">
-                    <button onclick="toggleFocusArea('focus4', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
-                                <span class="text-accent font-bold text-lg">04</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Addressing High-Risk Issues</h3>
-                                <p class="text-sm text-gray-600">Targeted solutions for serious threats affecting children</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-accent focus-toggle" id="toggle-focus4"></i>
-                    </button>
-                    <div id="focus4" class="focus-content px-6 pb-6">
-                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                            <div>
-                                <h4 class="font-bold mb-2 text-accent">Major Risks Addressed</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Poverty-driven neglect</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Drug and alcohol abuse in homes</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Harmful cultural traditions</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Lack of education or awareness</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="font-bold mb-2 text-accent">Solutions</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Economic empowerment programs</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Community awareness campaigns</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Special support for vulnerable children</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>School and boarding safety systems</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 5 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
-                    <button onclick="toggleFocusArea('focus5', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">05</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Response to Child Abuse</h3>
-                                <p class="text-sm text-gray-600">Immediate protection and support when abuse occurs</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus5"></i>
-                    </button>
-                    <div id="focus5" class="focus-content px-6 pb-6">
-                        <div class="pt-4 border-t border-gray-100">
-                            <h4 class="font-bold mb-3 text-primary">What Happens</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Abuse reported through official systems</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Investigations conducted</li>
-                                </ul>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Child receives psychological support</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Legal systems involved if needed</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Long-term recovery support provided</li>
-                                </ul>
-                            </div>
-                            <div class="mt-4 p-4 bg-primary/5 rounded-xl">
-                                <p class="text-sm text-gray-700"><strong>Goal:</strong> Not only to respond, but to restore the child's emotional, physical, and social wellbeing</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 6 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
-                    <button onclick="toggleFocusArea('focus6', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">06</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Strengthening Churches</h3>
-                                <p class="text-sm text-gray-600">Building church capacity as key protection partners</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus6"></i>
-                    </button>
-                    <div id="focus6" class="focus-content px-6 pb-6">
-                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">Church Role</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Protect children in communities</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Teach child safety awareness</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Identify and report abuse</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Support affected families</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4 class="font-bold mb-2 text-primary">Support Provided</h4>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Training and certification</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Tools and guidelines</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Child protection officers</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Monitoring systems</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 7 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal">
-                    <button onclick="toggleFocusArea('focus7', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">07</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Partnerships & Community Support</h3>
-                                <p class="text-sm text-gray-600">Collaborative approach to child protection</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus7"></i>
-                    </button>
-                    <div id="focus7" class="focus-content px-6 pb-6">
-                        <div class="pt-4 border-t border-gray-100">
-                            <h4 class="font-bold mb-3 text-primary">Key Partners</h4>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                <div class="p-3 bg-blue-50 rounded-xl text-center">
-                                    <i class="fas fa-landmark text-2xl text-blue-600 mb-2"></i>
-                                    <p class="text-xs font-medium">Government Services</p>
-                                </div>
-                                <div class="p-3 bg-green-50 rounded-xl text-center">
-                                    <i class="fas fa-handshake text-2xl text-green-600 mb-2"></i>
-                                    <p class="text-xs font-medium">NGOs & Agencies</p>
-                                </div>
-                                <div class="p-3 bg-purple-50 rounded-xl text-center">
-                                    <i class="fas fa-users text-2xl text-purple-600 mb-2"></i>
-                                    <p class="text-xs font-medium">Community Groups</p>
-                                </div>
-                                <div class="p-3 bg-orange-50 rounded-xl text-center">
-                                    <i class="fas fa-church text-2xl text-orange-600 mb-2"></i>
-                                    <p class="text-xs font-medium">Faith Organizations</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 8 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
-                    <button onclick="toggleFocusArea('focus8', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">08</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Policy & Legal Awareness</h3>
-                                <p class="text-sm text-gray-600">Guided by national and international frameworks</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus8"></i>
-                    </button>
-                    <div id="focus8" class="focus-content px-6 pb-6">
-                        <div class="pt-4 border-t border-gray-100">
-                            <h4 class="font-bold mb-3 text-primary">Key Frameworks</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                                    <i class="fas fa-book text-primary"></i>
-                                    <div>
-                                        <p class="font-medium text-sm">Constitution of Kenya (Article 53)</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                                    <i class="fas fa-gavel text-primary"></i>
-                                    <div>
-                                        <p class="font-medium text-sm">Children's Act 2022</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                                    <i class="fas fa-globe-africa text-primary"></i>
-                                    <div>
-                                        <p class="font-medium text-sm">UN Convention on the Rights of the Child</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Focus Area 9 -->
-                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
-                    <button onclick="toggleFocusArea('focus9', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                                <span class="text-primary font-bold text-lg">09</span>
-                            </div>
-                            <div class="text-left">
-                                <h3 class="text-xl font-bold">Monitoring & Improvement</h3>
-                                <p class="text-sm text-gray-600">Regular review to ensure effectiveness</p>
-                            </div>
-                        </div>
-                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus9"></i>
-                    </button>
-                    <div id="focus9" class="focus-content px-6 pb-6">
-                        <div class="pt-4 border-t border-gray-100">
-                            <h4 class="font-bold mb-3 text-primary">Activities Include</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Annual performance reviews</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Data collection from field activities</li>
-                                </ul>
-                                <ul class="text-sm text-gray-600 space-y-2">
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Feedback from children and caregivers</li>
-                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Continuous improvement of programs</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sustainability Section -->
-    <section class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-heading">Sustainability & Funding</h2>
-                        <p class="text-gray-600 mb-6">
-                            Our child protection strategy is designed for long-term impact through diverse funding sources and community ownership.
-                        </p>
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-hand-holding-heart text-primary"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold">Compassion Support Programs</h4>
-                                    <p class="text-sm text-gray-600">Core funding through Compassion International partnerships</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-church text-secondary"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold">Local Church Contributions</h4>
-                                    <p class="text-sm text-gray-600">Community-based support and resources</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-4">
-                                <div class="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0">
-                                    <i class="fas fa-users text-success"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold">Community-Based Initiatives</h4>
-                                    <p class="text-sm text-gray-600">Local ownership and responsibility</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8">
-                        <h3 class="text-2xl font-bold mb-4 text-center">Long-Term Goal</h3>
-                        <div class="text-center">
-                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-infinity text-4xl text-white"></i>
-                            </div>
-                            <p class="text-gray-700 text-lg">
-                                To ensure child protection continues even without external support by building <strong>local ownership</strong> and <strong>community responsibility</strong>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Impact Goals Section -->
-    <section class="py-24 bg-gradient-to-br from-primary via-secondary to-dark relative overflow-hidden">
-        <div class="absolute inset-0 opacity-15">
-            <div class="absolute top-10 left-10 w-80 h-80 bg-white/20 rounded-full blur-3xl animate-float-slow"></div>
-            <div class="absolute bottom-10 right-10 w-96 h-96 bg-gold/15 rounded-full blur-3xl animate-float-slow" style="animation-delay: -2s"></div>
-        </div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 serif-heading">Impact Goals</h2>
-                <p class="text-xl text-white/90 max-w-3xl mx-auto">
-                    By implementing this strategy, Compassion Kenya aims to ensure:
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="glass-card p-6 rounded-2xl text-center reveal">
-                    <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-chart-line-down text-3xl text-red-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Reduced Abuse Cases</h3>
-                    <p class="text-white/80 text-sm">Significant decrease in reported child abuse incidents</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-1">
-                    <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-home-heart text-3xl text-green-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Stronger Families</h3>
-                    <p class="text-white/80 text-sm">Empowered caregivers and stable family environments</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-2">
-                    <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-child-reaching text-3xl text-blue-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Empowered Children</h3>
-                    <p class="text-white/80 text-sm">Children who understand and can assert their rights</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center reveal">
-                    <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-church text-3xl text-purple-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Safer Churches</h3>
-                    <p class="text-white/80 text-sm">Church communities equipped for child protection</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-1">
-                    <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-bolt text-3xl text-yellow-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Faster Response</h3>
-                    <p class="text-white/80 text-sm">Quick action on abuse cases with proper support</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-2">
-                    <div class="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-hands-holding-circle text-3xl text-pink-600"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 text-white">Community Ownership</h3>
-                    <p class="text-white/80 text-sm">Sustainable protection systems led by communities</p>
-                </div>
-            </div>
-
-            <!-- Core Message -->
-            <div class="mt-16 text-center reveal">
-                <div class="glass-card rounded-3xl p-8 md:p-12 max-w-4xl mx-auto">
-                    <i class="fas fa-quote-left text-4xl text-primary/30 mb-4"></i>
-                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 serif-heading italic">
-                        "Every child deserves to be safe, protected, and given the opportunity to thrive."
-                    </h3>
-                    <p class="text-white/80">— Compassion Kenya Child Protection Strategy</p>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-white">
+    <section id="contact" class="py-24 bg-gradient-to-b from-white to-blue-50/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-2 gap-16">
                 <div class="reveal-left">
@@ -1401,10 +1434,10 @@
                 <div>
                     <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
                     <ul class="space-y-3">
-                        <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors">About</a></li>
-                        <li><a href="#context" class="text-gray-400 hover:text-primary transition-colors">Context</a></li>
-                        <li><a href="#strategy" class="text-gray-400 hover:text-primary transition-colors">Strategy</a></li>
-                        <li><a href="#focus" class="text-gray-400 hover:text-primary transition-colors">Programs</a></li>
+                        <li><a href="#importance" class="text-gray-400 hover:text-primary transition-colors">Why Report</a></li>
+                        <li><a href="#how-to-report" class="text-gray-400 hover:text-primary transition-colors">How to Report</a></li>
+                        <li><a href="#technical-info" class="text-gray-400 hover:text-primary transition-colors">Technical Info</a></li>
+                        <li><a href="#post-reporting" class="text-gray-400 hover:text-primary transition-colors">What to Expect</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1468,21 +1501,30 @@
             menu.classList.toggle('hidden');
         }
 
-        // Focus Area Accordion
-        function toggleFocusArea(areaId, btn) {
-            const content = document.getElementById(areaId);
-            const toggle = btn.querySelector('.focus-toggle');
-            const isOpen = content.classList.contains('active');
+        // Decision Guide Recommendation
+        function showRecommendation(type) {
+            const recDiv = document.getElementById('recommendation');
+            const recText = document.getElementById('recommendation-text');
             
-            // Close all
-            document.querySelectorAll('.focus-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.focus-toggle').forEach(el => el.classList.remove('active'));
-            
-            // Open clicked if was closed
-            if (!isOpen) {
-                content.classList.add('active');
-                toggle.classList.add('active');
+            let message = '';
+            switch(type) {
+                case 'smartphone':
+                    message = 'Most methods will work well for you! Consider whether you prefer typing (website/email) or speaking (hotline/CPO).';
+                    break;
+                case 'type':
+                    message = 'Use the <strong>Resolver Website</strong> or <strong>Email</strong> option. Both allow you to type your report at your own pace.';
+                    break;
+                case 'verbal':
+                    message = 'Use the <strong>Hotline</strong> or contact your <strong>Child Protection Officer/FCP Staff</strong> directly to verbally report your case.';
+                    break;
+                case 'anonymous':
+                    message = 'Use the <strong>Website</strong>, <strong>QR Code</strong>, or <strong>Hotline</strong> option. All allow anonymous reporting.';
+                    break;
             }
+            
+            recText.innerHTML = message;
+            recDiv.classList.remove('hidden');
+            recDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         // Scroll Reveal
