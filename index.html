@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KE0274 PEFA Mfangano CDC | Child Protection Strategy</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00B7FF',
+                        secondary: '#0056D2',
+                        accent: '#FF6B6B',
+                        dark: '#1a1a2e',
+                        gold: '#FFD700',
+                        maroon: '#800020',
+                        cream: '#FFF9F0',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        calligraphy: ['Caveat', 'cursive'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #fafafa;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .calligraphy-text {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.12);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(31, 38, 135, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(0, 183, 255, 0.25), rgba(0, 86, 210, 0.25));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 183, 255, 0.4);
+            transition: all 0.35s ease;
+        }
+
+        .glass-button:hover {
+            background: linear-gradient(135deg, rgba(0, 183, 255, 0.4), rgba(0, 86, 210, 0.4));
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 183, 255, 0.35);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #00B7FF 0%, #0056D2 50%, #800020 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s ease;
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s ease;
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        /* Hero Section */
+        .parallax-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .parallax-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 46, 0.92) 0%, 
+                rgba(0, 86, 210, 0.88) 45%, 
+                rgba(0, 183, 255, 0.82) 100%);
+        }
+
+        /* Hero Calligraphy - PRESERVED AS REQUESTED */
+        .hero-calligraphy {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            text-shadow: 2px 4px 12px rgba(0,0,0,0.35);
+            line-height: 1.1;
+        }
+
+        /* Cards & Hover Effects */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00B7FF, #FFD700, #0056D2, transparent);
+            margin: 2.5rem auto;
+            width: 180px;
+            border-radius: 2px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, #00B7FF, #0056D2); 
+            border-radius: 5px;
+        }
+
+        /* Pulse Glow for Emergency Button */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 107, 107, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 107, 0.8); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2.5s ease-in-out infinite;
+        }
+
+        /* Infographic Styles */
+        .infographic-card {
+            background: linear-gradient(135deg, rgba(0,183,255,0.1) 0%, rgba(0,86,210,0.05) 100%);
+            border: 2px solid rgba(0,183,255,0.2);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .infographic-card:hover {
+            border-color: rgba(0,183,255,0.5);
+            transform: translateY(-5px);
+        }
+
+        /* Risk Card */
+        .risk-card {
+            background: white;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+        .risk-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .risk-neglect { border-color: #F59E0B; }
+        .risk-sexual { border-color: #EF4444; }
+        .risk-physical { border-color: #DC2626; }
+        .risk-emotional { border-color: #8B5CF6; }
+        .risk-labor { border-color: #059669; }
+        .risk-cultural { border-color: #7C3AED; }
+
+        /* Strategy Pillar */
+        .pillar-card {
+            background: linear-gradient(135deg, rgba(0,183,255,0.15) 0%, rgba(0,86,210,0.1) 100%);
+            border: 2px solid rgba(0,183,255,0.3);
+        }
+
+        /* Flow Diagram */
+        .flow-step {
+            position: relative;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .flow-step::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #00B7FF;
+            font-weight: bold;
+        }
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        /* Counter Animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Navbar */
+        .navbar-scrolled {
+            background: rgba(26, 26, 46, 0.96) !important;
+            backdrop-filter: blur(24px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: all 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu:not(.hidden) {
+            max-height: 500px;
+        }
+
+        /* Focus Area Accordion */
+        .focus-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .focus-content.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .focus-toggle {
+            transition: transform 0.3s ease;
+        }
+        .focus-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-calligraphy {
+                font-size: clamp(2.5rem, 8vw, 4rem) !important;
+            }
+            .flow-step::after {
+                content: '↓';
+                right: 50%;
+                bottom: -2rem;
+                top: auto;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-dark transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg">
+                        <i class="fas fa-hands-holding-child text-white text-lg"></i>
+                    </div>
+                    <div class="text-white text-xl md:text-2xl font-bold font-heading">
+                        <span class="hidden sm:inline">KE0274 PEFA CDC</span>
+                        <span class="sm:hidden">PEFA CDC</span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Home</a>
+                    <a href="#about" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">About</a>
+                    <a href="#context" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Context</a>
+                    <a href="#risks" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Risks</a>
+                    <a href="#strategy" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Strategy</a>
+                    <a href="#focus" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Programs</a>
+                    <a href="#contact" class="px-4 py-2 text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all">Contact</a>
+                </div>
+                <button onclick="document.getElementById('report-modal').classList.remove('hidden')" 
+                        class="glass-button text-white px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span class="hidden sm:inline">Report Abuse</span>
+                </button>
+                <button class="lg:hidden text-white p-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden glass-dark border-t border-white/10">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#home" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Home</a>
+                <a href="#about" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">About</a>
+                <a href="#context" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Context</a>
+                <a href="#risks" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Risks</a>
+                <a href="#strategy" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Strategy</a>
+                <a href="#focus" class="block px-4 py-3 text-white/90 hover:text-white hover:bg-white/10 rounded-lg">Programs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden parallax-container">
+        <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <div class="animate-float mb-6">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center backdrop-blur-sm border border-white/20">
+                    <i class="fas fa-heart text-4xl text-primary"></i>
+                </div>
+            </div>
+            
+            <!-- PRESERVED CALLIGRAPHY FONT -->
+            <h1 class="hero-calligraphy text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white mb-6 reveal active">
+                Every Child Must Be<br>
+                <span class="text-primary">Loved,</span> 
+                <span class="text-gold">Known</span> 
+                <span class="text-white">& Protected</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto reveal stagger-1">
+                Compassion Kenya Child Protection Strategy FY25–FY27<br>
+                <span class="text-lg opacity-90">Releasing children from poverty through holistic protection and development</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal stagger-2">
+                <a href="#about" class="glass-button text-white px-8 py-4 rounded-full text-lg font-semibold flex items-center justify-center gap-2">
+                    <span>Learn About Protection</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <button onclick="document.getElementById('report-modal').classList.remove('hidden')" 
+                        class="bg-gradient-to-r from-accent to-red-500 hover:from-red-500 hover:to-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 flex items-center justify-center gap-2 pulse-glow shadow-2xl">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Report Child Abuse</span>
+                </button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass-card p-5 rounded-2xl reveal stagger-3">
+                    <div class="counter text-3xl font-bold text-primary mb-1" data-target="49">0</div>
+                    <div class="text-sm text-gray-600 font-medium">% of Kenya under 14</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl reveal stagger-4">
+                    <div class="counter text-3xl font-bold text-primary mb-1" data-target="9">0</div>
+                    <div class="text-sm text-gray-600 font-medium">Focus Areas</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl reveal" style="transition-delay: 0.5s">
+                    <div class="counter text-3xl font-bold text-primary mb-1" data-target="100">0</div>
+                    <div class="text-sm text-gray-600 font-medium">% Commitment</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl reveal" style="transition-delay: 0.6s">
+                    <div class="text-3xl font-bold text-primary mb-1">24/7</div>
+                    <div class="text-sm text-gray-600 font-medium">Protection</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
+            <a href="#about" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
+                <span class="text-sm mb-2">Scroll to Learn More</span>
+                <div class="w-8 h-12 rounded-full border-2 border-white/50 flex items-start justify-center p-1">
+                    <div class="w-1.5 h-3 bg-white rounded-full animate-bounce"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section - Why Child Protection Matters -->
+    <section id="about" class="py-24 bg-gradient-to-b from-white to-blue-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                <div class="reveal-left">
+                    <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Introduction</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text serif-heading">Why Child Protection Matters</h2>
+                    <div class="section-divider ml-0"></div>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        This Child Protection Strategy explains how Compassion Kenya works with churches, government, and communities to ensure that every child is safe from abuse, neglect, and exploitation.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        The strategy is built on one central belief: <strong class="text-primary">Every child is created with dignity and must be protected so they can grow into their full God-given potential.</strong>
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4 mt-8">
+                        <div class="infographic-card">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-shield-alt text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Prevention</h4>
+                            <p class="text-sm text-gray-600">Stopping harm before it happens</p>
+                        </div>
+                        <div class="infographic-card">
+                            <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mb-3">
+                                <i class="fas fa-hand-holding-heart text-2xl text-accent"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Response</h4>
+                            <p class="text-sm text-gray-600">Quick action when abuse occurs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="glass-card p-8 rounded-3xl">
+                        <h3 class="text-2xl font-bold mb-6 text-center serif-heading">Childhood Experiences Shape the Future</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Safe & Loving Environment</h4>
+                                    <p class="text-sm text-gray-600">Emotional stability, confidence, healthy relationships, spiritual growth</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-times text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Abuse & Neglect</h4>
+                                    <p class="text-sm text-gray-600">Negatively affects entire life journey and development</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-blue-50 rounded-xl border-l-4 border-primary">
+                            <p class="text-sm text-gray-700 italic">
+                                <i class="fas fa-book-open text-primary mr-2"></i>
+                                Rooted in Biblical teaching and International child rights frameworks (UNCRC & African Charter)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Context Section - Kenya Statistics -->
+    <section id="context" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-accent/10 text-accent rounded-full text-sm font-medium mb-4">The Reality</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Children in Kenya Today</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Understanding the context drives our strategic response to protect vulnerable children
+                </p>
+            </div>
+
+            <!-- Statistics Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass-card p-6 rounded-2xl text-center hover-lift reveal">
+                    <div class="counter text-5xl font-bold text-accent mb-2" data-target="49">0</div>
+                    <div class="text-gray-600 font-medium">% of population under 14 years</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center hover-lift reveal stagger-1">
+                    <div class="counter text-5xl font-bold text-accent mb-2" data-target="38.8">0</div>
+                    <div class="text-gray-600 font-medium">% females experienced violence before 18</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center hover-lift reveal stagger-2">
+                    <div class="counter text-5xl font-bold text-accent mb-2" data-target="51.9">0</div>
+                    <div class="text-gray-600 font-medium">% males experienced violence before 18</div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl text-center hover-lift reveal stagger-3">
+                    <div class="text-5xl font-bold text-accent mb-2">1.3M</div>
+                    <div class="text-gray-600 font-medium">Children in child labor</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                <div class="glass-card p-6 rounded-3xl reveal">
+                    <h3 class="text-xl font-bold mb-6 text-center">Key Challenges Affecting Children</h3>
+                    <div class="chart-container">
+                        <canvas id="challengesChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl reveal stagger-1">
+                    <h3 class="text-xl font-bold mb-6 text-center">Why Children Still Suffer</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-red-50 rounded-xl">
+                            <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-coins text-red-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Poverty</h4>
+                                <p class="text-sm text-gray-600">Pushes families into survival decisions</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-xl">
+                            <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-book text-orange-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Low Awareness</h4>
+                                <p class="text-sm text-gray-600">Child rights knowledge still limited</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-purple-50 rounded-xl">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-users text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Harmful Beliefs</h4>
+                                <p class="text-sm text-gray-600">Some cultural practices persist</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-xl">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-exclamation-circle text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Limited Access</h4>
+                                <p class="text-sm text-gray-600">Reporting systems not always accessible</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Areas Section -->
+    <section id="risks" class="py-24 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Protection Focus</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Main Child Protection Risks</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    This strategy identifies and addresses the most common risks facing children in our communities
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Risk 1: Neglect -->
+                <div class="risk-card risk-neglect p-6 rounded-2xl reveal hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center">
+                            <i class="fas fa-home text-2xl text-warning"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Neglect</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Children not receiving basic needs like food, care, protection, and education.</p>
+                    <div class="flex items-center gap-2 text-warning text-sm font-medium">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Most common risk</span>
+                    </div>
+                </div>
+
+                <!-- Risk 2: Sexual Abuse -->
+                <div class="risk-card risk-sexual p-6 rounded-2xl reveal stagger-1 hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+                            <i class="fas fa-user-shield text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Sexual Abuse</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Includes exploitation, harassment, and violence against children.</p>
+                    <div class="flex items-center gap-2 text-red-600 text-sm font-medium">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>20.6% of cases</span>
+                    </div>
+                </div>
+
+                <!-- Risk 3: Physical Abuse -->
+                <div class="risk-card risk-physical p-6 rounded-2xl reveal stagger-2 hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center">
+                            <i class="fas fa-hand-paper text-2xl text-red-700"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Physical Abuse</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Beatings and physical harm by caregivers or others in the community.</p>
+                    <div class="flex items-center gap-2 text-red-700 text-sm font-medium">
+                        <i class="fas fa-ban"></i>
+                        <span>13.5% of cases</span>
+                    </div>
+                </div>
+
+                <!-- Risk 4: Emotional Abuse -->
+                <div class="risk-card risk-emotional p-6 rounded-2xl reveal hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center">
+                            <i class="fas fa-brain text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Emotional Abuse</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Shouting, humiliation, rejection, or psychological harm to children.</p>
+                    <div class="flex items-center gap-2 text-purple-600 text-sm font-medium">
+                        <i class="fas fa-heart-broken"></i>
+                        <span>Long-term impact</span>
+                    </div>
+                </div>
+
+                <!-- Risk 5: Child Labour -->
+                <div class="risk-card risk-labor p-6 rounded-2xl reveal stagger-1 hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+                            <i class="fas fa-briefcase text-2xl text-green-700"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Child Labour</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Children forced to work instead of going to school and playing.</p>
+                    <div class="flex items-center gap-2 text-green-700 text-sm font-medium">
+                        <i class="fas fa-school-slash"></i>
+                        <span>1.3M affected</span>
+                    </div>
+                </div>
+
+                <!-- Risk 6: Early Marriage & FGM -->
+                <div class="risk-card risk-cultural p-6 rounded-2xl reveal stagger-2 hover-lift">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center">
+                            <i class="fas fa-ring text-2xl text-violet-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Early Marriage & FGM</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Harmful cultural practices affecting girls' development and safety.</p>
+                    <div class="flex items-center gap-2 text-violet-600 text-sm font-medium">
+                        <i class="fas fa-female"></i>
+                        <span>Girls at risk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Approach Section -->
+    <section id="strategy" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Our Approach</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Overall Strategy Approach</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    The strategy works through three core pillars to ensure comprehensive child protection
+                </p>
+            </div>
+
+            <!-- Three Pillars -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="pillar-card p-8 rounded-3xl text-center reveal hover-lift">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-shield-alt text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Prevention</h3>
+                    <p class="text-gray-600 mb-4">Stopping abuse before it happens through education and awareness</p>
+                    <ul class="text-sm text-gray-600 space-y-2 text-left">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i>Education programs</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i>Awareness campaigns</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-primary text-xs"></i>Community training</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card p-8 rounded-3xl text-center reveal stagger-1 hover-lift">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-accent to-red-500 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-hand-holding-medical text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Protection & Response</h3>
+                    <p class="text-gray-600 mb-4">Acting quickly when abuse is reported to protect the child</p>
+                    <ul class="text-sm text-gray-600 space-y-2 text-left">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-accent text-xs"></i>24/7 response system</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-accent text-xs"></i>Immediate protection</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-accent text-xs"></i>Recovery support</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card p-8 rounded-3xl text-center reveal stagger-2 hover-lift">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-success to-green-600 flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-chart-line text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Empowerment</h3>
+                    <p class="text-gray-600 mb-4">Helping children, caregivers, and churches understand their role</p>
+                    <ul class="text-sm text-gray-600 space-y-2 text-left">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-success text-xs"></i>Skill building</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-success text-xs"></i>Capacity development</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-success text-xs"></i>Community ownership</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Flow Diagram -->
+            <div class="glass-card p-8 rounded-3xl reveal">
+                <h3 class="text-2xl font-bold text-center mb-10 serif-heading">Child Protection System Flow</h3>
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-shield-alt text-primary text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">Prevention</h4>
+                        <p class="text-xs text-gray-600">Education & awareness</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-warning/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-exclamation-triangle text-warning text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">Reporting</h4>
+                        <p class="text-xs text-gray-600">Safe disclosure</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-hand-holding-heart text-accent text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">Response</h4>
+                        <p class="text-xs text-gray-600">Immediate action</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-heart text-success text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">Recovery</h4>
+                        <p class="text-xs text-gray-600">Healing & support</p>
+                    </div>
+                    <div class="flow-step w-48">
+                        <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-home text-secondary text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-1">Reintegration</h4>
+                        <p class="text-xs text-gray-600">Return to community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Areas Section - All 9 Areas -->
+    <section id="focus" class="py-24 bg-gradient-to-b from-white to-blue-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Program Details</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text serif-heading">Nine Key Focus Areas</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Comprehensive strategic approach to child protection and holistic development
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Focus Area 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal">
+                    <button onclick="toggleFocusArea('focus1', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">01</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Safe Visits and Interactions</h3>
+                                <p class="text-sm text-gray-600">Protection expectations for visitor interactions with children</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus1"></i>
+                    </button>
+                    <div id="focus1" class="focus-content px-6 pb-6">
+                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">What This Means</h4>
+                                <p class="text-sm text-gray-600 mb-3">When supporters or visitors meet children, strict rules ensure children are not exposed to risk.</p>
+                                <h4 class="font-bold mb-2 text-primary">Why It Matters</h4>
+                                <p class="text-sm text-gray-600">Sometimes visitors may unintentionally behave in ways that could endanger children.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">What We Do</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Visitors trained before meeting children</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Clear rules explained (no one-on-one private interaction)</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Reporting systems provided</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
+                    <button onclick="toggleFocusArea('focus2', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">02</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Child Education & Awareness</h3>
+                                <p class="text-sm text-gray-600">Empowering children with knowledge to protect themselves</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus2"></i>
+                    </button>
+                    <div id="focus2" class="focus-content px-6 pb-6">
+                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">What Children Learn</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Their rights as children</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to recognize unsafe situations</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to report abuse safely</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Digital platform safety</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">Life Skills Taught</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Decision making</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Problem solving</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Communication skills</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Emotional resilience</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
+                    <button onclick="toggleFocusArea('focus3', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">03</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Caregiver Training</h3>
+                                <p class="text-sm text-gray-600">Equipping parents and guardians with positive parenting skills</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus3"></i>
+                    </button>
+                    <div id="focus3" class="focus-content px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-bold mb-3 text-primary">What Caregivers Learn</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Positive parenting skills</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Understanding child development stages</li>
+                                </ul>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to discipline without violence</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>How to identify signs of abuse</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Where to seek help when needed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal">
+                    <button onclick="toggleFocusArea('focus4', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
+                                <span class="text-accent font-bold text-lg">04</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Addressing High-Risk Issues</h3>
+                                <p class="text-sm text-gray-600">Targeted solutions for serious threats affecting children</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-accent focus-toggle" id="toggle-focus4"></i>
+                    </button>
+                    <div id="focus4" class="focus-content px-6 pb-6">
+                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <h4 class="font-bold mb-2 text-accent">Major Risks Addressed</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Poverty-driven neglect</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Drug and alcohol abuse in homes</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Harmful cultural traditions</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-exclamation-circle text-accent mt-1 text-xs"></i>Lack of education or awareness</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-accent">Solutions</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Economic empowerment programs</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Community awareness campaigns</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>Special support for vulnerable children</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs"></i>School and boarding safety systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 5 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
+                    <button onclick="toggleFocusArea('focus5', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">05</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Response to Child Abuse</h3>
+                                <p class="text-sm text-gray-600">Immediate protection and support when abuse occurs</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus5"></i>
+                    </button>
+                    <div id="focus5" class="focus-content px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-bold mb-3 text-primary">What Happens</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Abuse reported through official systems</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Investigations conducted</li>
+                                </ul>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Child receives psychological support</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Legal systems involved if needed</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Long-term recovery support provided</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 p-4 bg-primary/5 rounded-xl">
+                                <p class="text-sm text-gray-700"><strong>Goal:</strong> Not only to respond, but to restore the child's emotional, physical, and social wellbeing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 6 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
+                    <button onclick="toggleFocusArea('focus6', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">06</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Strengthening Churches</h3>
+                                <p class="text-sm text-gray-600">Building church capacity as key protection partners</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus6"></i>
+                    </button>
+                    <div id="focus6" class="focus-content px-6 pb-6">
+                        <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">Church Role</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Protect children in communities</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Teach child safety awareness</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Identify and report abuse</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Support affected families</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2 text-primary">Support Provided</h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Training and certification</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Tools and guidelines</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Child protection officers</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Monitoring systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 7 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal">
+                    <button onclick="toggleFocusArea('focus7', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">07</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Partnerships & Community Support</h3>
+                                <p class="text-sm text-gray-600">Collaborative approach to child protection</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus7"></i>
+                    </button>
+                    <div id="focus7" class="focus-content px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-bold mb-3 text-primary">Key Partners</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <div class="p-3 bg-blue-50 rounded-xl text-center">
+                                    <i class="fas fa-landmark text-2xl text-blue-600 mb-2"></i>
+                                    <p class="text-xs font-medium">Government Services</p>
+                                </div>
+                                <div class="p-3 bg-green-50 rounded-xl text-center">
+                                    <i class="fas fa-handshake text-2xl text-green-600 mb-2"></i>
+                                    <p class="text-xs font-medium">NGOs & Agencies</p>
+                                </div>
+                                <div class="p-3 bg-purple-50 rounded-xl text-center">
+                                    <i class="fas fa-users text-2xl text-purple-600 mb-2"></i>
+                                    <p class="text-xs font-medium">Community Groups</p>
+                                </div>
+                                <div class="p-3 bg-orange-50 rounded-xl text-center">
+                                    <i class="fas fa-church text-2xl text-orange-600 mb-2"></i>
+                                    <p class="text-xs font-medium">Faith Organizations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 8 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-1">
+                    <button onclick="toggleFocusArea('focus8', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">08</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Policy & Legal Awareness</h3>
+                                <p class="text-sm text-gray-600">Guided by national and international frameworks</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus8"></i>
+                    </button>
+                    <div id="focus8" class="focus-content px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-bold mb-3 text-primary">Key Frameworks</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                                    <i class="fas fa-book text-primary"></i>
+                                    <div>
+                                        <p class="font-medium text-sm">Constitution of Kenya (Article 53)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                                    <i class="fas fa-gavel text-primary"></i>
+                                    <div>
+                                        <p class="font-medium text-sm">Children's Act 2022</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                                    <i class="fas fa-globe-africa text-primary"></i>
+                                    <div>
+                                        <p class="font-medium text-sm">UN Convention on the Rights of the Child</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus Area 9 -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal stagger-2">
+                    <button onclick="toggleFocusArea('focus9', this)" class="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                                <span class="text-primary font-bold text-lg">09</span>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Monitoring & Improvement</h3>
+                                <p class="text-sm text-gray-600">Regular review to ensure effectiveness</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-primary focus-toggle" id="toggle-focus9"></i>
+                    </button>
+                    <div id="focus9" class="focus-content px-6 pb-6">
+                        <div class="pt-4 border-t border-gray-100">
+                            <h4 class="font-bold mb-3 text-primary">Activities Include</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Annual performance reviews</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Data collection from field activities</li>
+                                </ul>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Feedback from children and caregivers</li>
+                                    <li class="flex items-start gap-2"><i class="fas fa-check text-primary mt-1 text-xs"></i>Continuous improvement of programs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-heading">Sustainability & Funding</h2>
+                        <p class="text-gray-600 mb-6">
+                            Our child protection strategy is designed for long-term impact through diverse funding sources and community ownership.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-hand-holding-heart text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Compassion Support Programs</h4>
+                                    <p class="text-sm text-gray-600">Core funding through Compassion International partnerships</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-church text-secondary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Local Church Contributions</h4>
+                                    <p class="text-sm text-gray-600">Community-based support and resources</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-users text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Community-Based Initiatives</h4>
+                                    <p class="text-sm text-gray-600">Local ownership and responsibility</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-center">Long-Term Goal</h3>
+                        <div class="text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-infinity text-4xl text-white"></i>
+                            </div>
+                            <p class="text-gray-700 text-lg">
+                                To ensure child protection continues even without external support by building <strong>local ownership</strong> and <strong>community responsibility</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Goals Section -->
+    <section class="py-24 bg-gradient-to-br from-primary via-secondary to-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-15">
+            <div class="absolute top-10 left-10 w-80 h-80 bg-white/20 rounded-full blur-3xl animate-float-slow"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-gold/15 rounded-full blur-3xl animate-float-slow" style="animation-delay: -2s"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 serif-heading">Impact Goals</h2>
+                <p class="text-xl text-white/90 max-w-3xl mx-auto">
+                    By implementing this strategy, Compassion Kenya aims to ensure:
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl text-center reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line-down text-3xl text-red-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Reduced Abuse Cases</h3>
+                    <p class="text-white/80 text-sm">Significant decrease in reported child abuse incidents</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-1">
+                    <div class="w-16 h-16 rounded-2xl bg-green-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-home-heart text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Stronger Families</h3>
+                    <p class="text-white/80 text-sm">Empowered caregivers and stable family environments</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-2">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-child-reaching text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Empowered Children</h3>
+                    <p class="text-white/80 text-sm">Children who understand and can assert their rights</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-church text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Safer Churches</h3>
+                    <p class="text-white/80 text-sm">Church communities equipped for child protection</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-1">
+                    <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-3xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Faster Response</h3>
+                    <p class="text-white/80 text-sm">Quick action on abuse cases with proper support</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl text-center reveal stagger-2">
+                    <div class="w-16 h-16 rounded-2xl bg-pink-100 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hands-holding-circle text-3xl text-pink-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Community Ownership</h3>
+                    <p class="text-white/80 text-sm">Sustainable protection systems led by communities</p>
+                </div>
+            </div>
+
+            <!-- Core Message -->
+            <div class="mt-16 text-center reveal">
+                <div class="glass-card rounded-3xl p-8 md:p-12 max-w-4xl mx-auto">
+                    <i class="fas fa-quote-left text-4xl text-primary/30 mb-4"></i>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 serif-heading italic">
+                        "Every child deserves to be safe, protected, and given the opportunity to thrive."
+                    </h3>
+                    <p class="text-white/80">— Compassion Kenya Child Protection Strategy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal-left">
+                    <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">Get In Touch</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text serif-heading">Let's Connect</h2>
+                    <div class="section-divider ml-0"></div>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Have questions about our child protection programs or want to get involved? We'd love to hear from you.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-map-marker-alt text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Location</h4>
+                                <p class="text-gray-600">Mfangano Island, Kenya</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-envelope text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-gray-600">info@ke0274pefa.org</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-accent/20 to-accent/5 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-exclamation-triangle text-xl text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Emergency Hotline</h4>
+                                <p class="text-gray-600">Available 24/7 for child protection concerns</p>
+                                <button onclick="document.getElementById('report-modal').classList.remove('hidden')" class="text-accent font-bold mt-1 hover:underline">Report Now →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl reveal-right">
+                    <h3 class="text-2xl font-bold mb-6 serif-heading">Send Us a Message</h3>
+                    <form class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none transition bg-gray-50/50" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none transition bg-gray-50/50" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none transition bg-gray-50/50" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i class="fas fa-hands-holding-child text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-heading">
+                            <span class="text-white">KE0274</span>
+                            <span class="text-primary">PEFA CDC</span>
+                        </h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">Releasing children from poverty in Jesus' name through holistic protection and development.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors">About</a></li>
+                        <li><a href="#context" class="text-gray-400 hover:text-primary transition-colors">Context</a></li>
+                        <li><a href="#strategy" class="text-gray-400 hover:text-primary transition-colors">Strategy</a></li>
+                        <li><a href="#focus" class="text-gray-400 hover:text-primary transition-colors">Programs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="document.getElementById('report-modal').classList.remove('hidden')" class="text-gray-400 hover:text-accent transition-colors">Report Abuse</button></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Child Protection Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Safety Guidelines</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact</h4>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-primary"></i><span>Mfangano Island, Kenya</span></div>
+                        <div class="flex items-center gap-3"><i class="fas fa-envelope text-primary"></i><span>info@ke0274pefa.org</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2026 KE0274 PEFA Mfangano CDC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Report Button -->
+    <button onclick="document.getElementById('report-modal').classList.remove('hidden')" 
+            class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-accent to-red-500 hover:from-red-500 hover:to-red-600 text-white px-5 py-4 rounded-full shadow-2xl flex items-center gap-3 pulse-glow transition-all transform hover:scale-105">
+        <i class="fas fa-exclamation-triangle text-xl"></i>
+        <span class="font-bold hidden sm:inline">Report Child Abuse</span>
+        <span class="font-bold sm:hidden">Report</span>
+    </button>
+
+    <!-- Report Modal -->
+    <div id="report-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="document.getElementById('report-modal').classList.add('hidden')"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="glass-card rounded-3xl p-8 shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-accent/25 to-red-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-exclamation-triangle text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 serif-heading">Report Child Abuse</h3>
+                    <p class="text-gray-600">Your report is confidential and will be handled with care.</p>
+                </div>
+                <a href="https://abusehotline.ci.org/hotline.html?country=KE&lang=en-US" target="_blank"
+                   class="block w-full bg-gradient-to-r from-accent to-red-500 hover:from-red-500 hover:to-red-600 text-white text-center py-4 rounded-xl font-bold text-lg transition-all mb-4">
+                    <i class="fas fa-external-link-alt mr-2"></i>Access Reporting Hotline
+                </a>
+                <button onclick="document.getElementById('report-modal').classList.add('hidden')" 
+                        class="w-full py-3 text-gray-600 hover:text-gray-800 font-medium transition-colors rounded-xl hover:bg-gray-100">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Focus Area Accordion
+        function toggleFocusArea(areaId, btn) {
+            const content = document.getElementById(areaId);
+            const toggle = btn.querySelector('.focus-toggle');
+            const isOpen = content.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.focus-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.focus-toggle').forEach(el => el.classList.remove('active'));
+            
+            // Open clicked if was closed
+            if (!isOpen) {
+                content.classList.add('active');
+                toggle.classList.add('active');
+            }
+        }
+
+        // Scroll Reveal
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -100px 0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate counters
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => animateCounter(counter));
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseFloat(element.getAttribute('data-target'));
+            const duration = 2000;
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target === 38.8 || target === 51.9 ? '%' : target >= 100 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.pageYOffset > 80) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        }, { passive: true });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxBg = document.querySelector('.parallax-bg');
+            if (parallaxBg && scrolled < window.innerHeight) {
+                parallaxBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+            }
+        }, { passive: true });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    document.getElementById('mobile-menu')?.classList.add('hidden');
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Challenges Chart
+            const ctx = document.getElementById('challengesChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Neglect', 'Sexual Abuse', 'Physical Abuse', 'Child Labor', 'Emotional Abuse'],
+                        datasets: [{
+                            label: 'Percentage',
+                            data: [27.0, 20.6, 13.5, 11.3, 8.5],
+                            backgroundColor: [
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(239, 68, 68, 0.8)',
+                                'rgba(220, 38, 38, 0.8)',
+                                'rgba(5, 150, 105, 0.8)',
+                                'rgba(139, 92, 246, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgb(245, 158, 11)',
+                                'rgb(239, 68, 68)',
+                                'rgb(220, 38, 38)',
+                                'rgb(5, 150, 105)',
+                                'rgb(139, 92, 246)'
+                            ],
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
